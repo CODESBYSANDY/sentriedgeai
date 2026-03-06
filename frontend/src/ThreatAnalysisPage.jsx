@@ -2,14 +2,25 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams } from "react-router-dom";
 // ─── DATA ──────────────────────────────────────────────────────────────────────
 const ALERTS = [
-  { id: "ALT-0001", type: "Ransomware-like Behavior Flagged", risk: "High", device: "Edge Node Alpha", ip: "192.168.1.47", location: "Main Office LAN", time: "08:42:11", icon: "☣️" },
-  { id: "ALT-0002", type: "Port Scan Activity Observed", risk: "Medium", device: "Edge Node Beta", ip: "192.168.2.103", location: "Server Room", time: "09:15:33", icon: "🔍" },
-  { id: "ALT-0003", type: "Brute Force Attack — RDP", risk: "High", device: "Edge Node Gamma", ip: "10.0.0.22", location: "Branch Network", time: "09:31:55", icon: "🔐" },
-  { id: "ALT-0004", type: "DNS Tunneling Pattern Detected", risk: "Medium", device: "Edge Node Alpha", ip: "192.168.1.88", location: "Main Office LAN", time: "10:02:18", icon: "🌐" },
-  { id: "ALT-0005", type: "Large Data Exfiltration Attempt", risk: "High", device: "Edge Node Beta", ip: "192.168.2.201", location: "Server Room", time: "10:44:07", icon: "📤" },
-  { id: "ALT-0006", type: "ARP Spoofing Detected", risk: "Medium", device: "Edge Node Gamma", ip: "192.168.3.14", location: "Branch Network", time: "11:09:42", icon: "🕸️" },
-  { id: "ALT-0007", type: "Unauthorized SSH Login Attempt", risk: "High", device: "Edge Node Alpha", ip: "172.16.0.5", location: "Main Office LAN", time: "11:33:29", icon: "🔑" },
-  { id: "ALT-0008", type: "Unusual Outbound Traffic Spike", risk: "Low", device: "Edge Node Beta", ip: "192.168.2.77", location: "Server Room", time: "12:01:14", icon: "📡" },
+  { id: "ALT-0001", type: "Rapid File Modification Detected", risk: "High", device: "Edge Node Alpha", ip: "192.168.1.47", location: "Main Office LAN", time: "08:42:11", icon: "☣️" },
+
+  { id: "ALT-0002", type: "Unusual Outbound Traffic Spike", risk: "Low", device: "Edge Node Beta", ip: "192.168.2.77", location: "Server Room", time: "09:15:33", icon: "📡" },
+
+  { id: "ALT-0003", type: "Port Scan Activity Observed", risk: "Medium", device: "Edge Node Beta", ip: "192.168.2.103", location: "Server Room", time: "09:31:55", icon: "🔍" },
+
+  { id: "ALT-0004", type: "Unauthorized SSH Login Attempt", risk: "High", device: "Edge Node Alpha", ip: "172.16.0.5", location: "Main Office LAN", time: "10:02:18", icon: "🔑" },
+
+  { id: "ALT-0005", type: "DNS Tunneling Pattern Detected", risk: "Medium", device: "Edge Node Alpha", ip: "192.168.1.88", location: "Main Office LAN", time: "10:44:07", icon: "🌐" },
+
+  { id: "ALT-0006", type: "Brute Force Attack - RDP", risk: "High", device: "Edge Node Gamma", ip: "10.0.0.22", location: "Branch Network", time: "11:09:42", icon: "🔐" },
+
+  { id: "ALT-0007", type: "Suspicious Process Spawned", risk: "Medium", device: "Edge Node Alpha", ip: "192.168.1.120", location: "Main Office LAN", time: "11:33:29", icon: "⚙️" },
+
+  { id: "ALT-0008", type: "Large Data Exfiltration Attempt", risk: "High", device: "Edge Node Beta", ip: "192.168.2.201", location: "Server Room", time: "12:01:14", icon: "📤" },
+
+  { id: "ALT-0009", type: "ARP Spoofing Detected", risk: "Medium", device: "Edge Node Gamma", ip: "192.168.3.14", location: "Branch Network", time: "12:20:22", icon: "🕸️" },
+
+  { id: "ALT-0010", type: "Ransomware-like Behavior Flagged", risk: "High", device: "Edge Node Alpha", ip: "192.168.1.99", location: "Main Office LAN", time: "12:45:10", icon: "💀" },
 ];
 
 const THREAT_ANALYSIS = {
@@ -996,13 +1007,13 @@ function ThreatPanel({ alert, onClose }) {
 
 // ─── MAIN APP ─────────────────────────────────────────────────────────────────
 export default function ThreatAnalysisPage() {
-        const { id } = useParams();
+       const { id } = useParams();
 
-      const alertId = `ALT-${String(id).padStart(4, "0")}`;
+        const decodedType = decodeURIComponent(id);
 
-      const [selected, setSelected] = useState(
-        ALERTS.find((a) => a.id === alertId) || null
-      );
+        const [selected, setSelected] = useState(
+          ALERTS.find((a) => a.type === decodedType) || null
+        );
   return (
     <div
       style={{

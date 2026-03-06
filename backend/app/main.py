@@ -10,6 +10,8 @@ from app.api.device_routes import router as device_router
 from app.api.incident_routes import router as incident_router
 from app.api.ai_routes import router as ai_router
 from app.api import ai_chat_routes
+from app.api.alerts import router as alert_router
+
 
 # -----------------------------------
 # Create database tables
@@ -48,6 +50,10 @@ app.include_router(incident_router, prefix="/incidents", tags=["Incidents"])
 app.include_router(ai_router, prefix="/ai", tags=["AI"])
 
 app.include_router(ai_chat_routes.router, prefix="/ai", tags=["AI Chat"])
+
+app.include_router(alert_router)
+
+
 # -----------------------------------
 # Root Endpoint
 # -----------------------------------

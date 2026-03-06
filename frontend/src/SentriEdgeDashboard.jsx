@@ -222,7 +222,8 @@ function DeviceStatus({ device, alertCount, isOnline }) {
 
 export default function SentriEdgeDashboard() {
   const navigate = useNavigate();
-  const [alerts, setAlerts] = useState(initialAlerts);
+   const [alerts, setAlerts] = useState(initialAlerts);
+  // const [alerts, setAlerts] = useState([]);
   const [filter, setFilter] = useState("All");
   const [nextId, setNextId] = useState(initialAlerts.length + 1);
   const [lastAlertTime, setLastAlertTime] = useState(null);
@@ -249,10 +250,26 @@ export default function SentriEdgeDashboard() {
   }, []);
 
   useEffect(() => {
-    if (!liveMode) return undefined;
-    const interval = setInterval(addAlert, 4500 + Math.random() * 3000);
-    return () => clearInterval(interval);
-  }, [liveMode, addAlert]);
+
+fetch("http://127.0.0.1:8000/alerts")
+.then(res => res.json())
+.then(data => setAlerts(data))
+
+}, [])
+
+useEffect(() => {
+
+const interval = setInterval(() => {
+
+fetch("http://127.0.0.1:8000/alerts")
+.then(res => res.json())
+.then(data => setAlerts(data))
+
+},3000)
+
+return () => clearInterval(interval)
+
+},[])
   // ===== AUTO ESCALATION CHECK =====
 useEffect(() => {
   const interval = setInterval(() => {
@@ -629,7 +646,7 @@ useEffect(() => {
                   <div
                     key={alert.id}
                     className="alert-row"
-                    onClick={() => navigate(`/incident/${alert.id}`)}
+                    onClick={() => navigate(`/incident/${encodeURIComponent(alert.type)}`)}
                     
                     style={{
                       display: "grid",
